@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Shield</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7fb;--card:#fff;--text:#0f1b2d;--muted:#55657d;--accent:#0a8f6a;--accent2:#1463d6;--bad:#d62839;--warn:#d98a00;--line:#d9e1ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d17;--card:#0e1829;--text:#e3edf9;--muted:#8da2bf;--accent:#19e3a1;--accent2:#4da3ff;--bad:#ff5468;--warn:#ffc233;--line:#1d2c45}}
+:root[data-theme="dark"]{--bg:#070d17;--card:#0e1829;--text:#e3edf9;--muted:#8da2bf;--accent:#19e3a1;--accent2:#4da3ff;--bad:#ff5468;--warn:#ffc233;--line:#1d2c45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+h1{font-size:1.5rem;margin:0;letter-spacing:.5px}
+header p{margin:0;color:var(--muted);font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button.on{background:var(--accent);color:#04120d;border-color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:1.1rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat b{display:block;font-size:2rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.85rem}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .4s,background .4s}
+input[type=text],input[type=password]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+button.pri{background:var(--accent2);color:#fff;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;margin-top:10px}
+button.pri:hover{filter:brightness(1.1)}
+.feed{font:.82rem/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto}
+.feed div{padding:3px 0;border-bottom:1px dashed var(--line)}
+.tag{display:inline-block;padding:0 7px;border-radius:6px;font-size:.72rem;font-weight:700;margin-right:6px;color:#fff}
+.hi{background:var(--bad)}.md{background:var(--warn);color:#111}.lo{background:var(--accent2)}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}
+.bar span{width:110px;color:var(--muted)}.bar i{display:block;height:10px;border-radius:99px;background:var(--accent2);width:0;transition:width .4s}
+ul.chk{list-style:none;padding:0;margin:10px 0 0;font-size:.9rem}
+ul.chk li{padding:3px 0}.ok{color:var(--accent)}.no{color:var(--bad)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font:inherit}
+.opt.right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:.85rem}
+.tips li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:16px 0}
+section{display:none}section.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🛡️</div>
+  <div><h1>CYBER SHIELD</h1><p>Learn it. Test it. Defend yourself online.</p></div>
+</header>
+<nav id="nav">
+  <button data-t="dash" class="on">Dashboard</button>
+  <button data-t="pw">Password Lab</button>
+  <button data-t="link">Link Scanner</button>
+  <button data-t="quiz">Quiz</button>
+  <button data-t="tips">Safety Tips</button>
+</nav>
+
+<section id="dash" class="on">
+  <div class="grid">
+    <div class="card stat"><b id="sBlocked">0</b><span>Threats blocked (simulated)</span></div>
+    <div class="card stat"><b id="sActive">0</b><span>Active scans</span></div>
+    <div class="card stat"><b id="sLevel">100%</b><span>Shield integrity</span></div>
+  </div>
+  <div class="card"><h2>Shield status</h2><div class="meter"><i id="shield"></i></div>
+    <div class="row"><button class="pri" id="boost">⚡ Boost shield</button><span class="muted">Events below are randomly generated for demonstration. No real network traffic is monitored.</span></div></div>
+  <div class="grid">
+    <div class="card"><h2>Live threat feed</h2><div class="feed" id="feed"></div></div>
+    <div class="card"><h2>Threat types</h2><div id="bars"></div></div>
+  </div>
+</section>
+
+<section id="pw">
+  <div class="card"><h2>Password strength checker</h2>
+    <input type="password" id="pwIn" placeholder="Type a password to test" autocomplete="off">
+    <label class="muted"><input type="checkbox" id="show"> Show password</label>
+    <div class="meter"><i id="pwBar"></i></div>
+    <div><b id="pwLabel">Enter a password</b> <span class="muted" id="pwTime"></span></div>
+    <ul class="chk" id="pwChk"></ul>
+    <p class="muted">Your password is analysed only in your browser and is never sent or stored.</p></div>
+  <div class="card"><h2>Secure password generator</h2>
+    <div class="row"><label>Length <input type="number" id="gLen" value="16" min="8" max="64" style="width:70px"></label>
+    <label><input type="checkbox" id="gSym" checked> Symbols</label></div>
+    <input type="text" id="gOut" readonly placeholder="Click generate" style="margin-top:10px">
+    <div class="row"><button class="pri" id="gBtn">Generate</button><button class="pri" id="gCopy">Copy</button></div></div>
+</section>
+
+<section id="link">
+  <div class="card"><h2>Suspicious link scanner</h2>
+    <input type="text" id="urlIn" placeholder="https://example.com/login" autocomplete="off">
+    <button class="pri" id="scanBtn">Scan link</button>
+    <div class="meter"><i id="urlBar"></i></div>
+    <div><b id="urlLabel"></b></div>
+    <ul class="chk" id="urlChk"></ul>
+    <p class="muted">This checks common phishing warning signs only. It never opens the link, and it cannot guarantee a site is safe.</p></div>
+</section>
+
+<section id="quiz">
+  <div class="card"><h2>Security awareness quiz</h2>
+    <div class="muted" id="qProg"></div>
+    <p id="qText" style="font-weight:600"></p><div id="qOpts"></div>
+    <p id="qExp" class="muted"></p>
+    <button class="pri" id="qNext" style="display:none">Next</button></div>
+</section>
+
+<section id="tips">
+  <div class="card"><h2>Your shield checklist</h2>
+    <ul class="tips">
+      <li>🔑 Use a unique passphrase of 14+ characters for every account, and keep them in a password manager.</li>
+      <li>📲 Turn on two-factor authentication (an authenticator app beats SMS).</li>
+      <li>🎣 Pause before clicking: check the sender, the domain and any sense of urgency.</li>
+      <li>🔄 Install updates promptly on your phone, laptop and router.</li>
+      <li>📶 Avoid logging in on public Wi-Fi unless you use a trusted VPN.</li>
+      <li>💾 Back up important files in two places, one offline.</li>
+      <li>🚨 If you are scammed, change passwords, tell your bank, and report it to your local cybercrime authority.</li>
+    </ul></div>
+</section>
+<footer>Cyber Shield · Web Development Capstone · HTML, CSS &amp; JavaScript</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// ---------- Tabs ----------
+$('nav').addEventListener('click',e=>{
+  const t=e.target.dataset.t; if(!t)return;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+});
+const meter=(el,pct,color)=>{el.style.width=pct+'%';el.style.background=color};
+const colorFor=p=>p<35?'var(--bad)':p<70?'var(--warn)':'var(--accent)';
+function addList(ul,items){ul.innerHTML='';items.forEach(([ok,txt])=>{const li=document.createElement('li');li.className=ok?'ok':'no';li.textContent=(ok?'✔ ':'✖ ')+txt;ul.appendChild(li)})}
+
+// ---------- Dashboard (simulation) ----------
+const types=[['Phishing','hi'],['Malware','hi'],['Brute force','md'],['Port scan','lo'],['SQL injection','hi'],['DDoS','md']];
+const counts={};types.forEach(t=>counts[t[0]]=0);
+let blocked=0,integrity=100;
+$('bars').innerHTML=types.map(t=>`<div class="bar"><span>${t[0]}</span><i data-k="${t[0]}"></i></div>`).join('');
+function renderDash(){
+  $('sBlocked').textContent=blocked;
+  $('sLevel').textContent=Math.round(integrity)+'%';
+  meter($('shield'),integrity,colorFor(integrity));
+  const max=Math.max(1,...Object.values(counts));
+  document.querySelectorAll('#bars i').forEach(i=>i.style.width=(counts[i.dataset.k]/max*100)+'%');
+}
+function tick(){
+  const [name,sev]=types[Math.floor(Math.random()*types.length)];
+  const ip='203.0.113.'+Math.floor(Math.random()*254+1); // reserved documentation range
+  const hit=Math.random()<.15&&integrity>20;
+  counts[name]++;
+  if(hit)integrity-=sev==='hi'?6:3; else blocked++;
+  const d=document.createElement('div');
+  const tag=document.createElement('span');tag.className='tag '+sev;tag.textContent=sev.toUpperCase();
+  d.append(tag,new Date().toLocaleTimeString()+' '+name+' from '+ip+' → '+(hit?'PARTIAL HIT':'BLOCKED'));
+  $('feed').prepend(d);
+  while($('feed').children.length>40)$('feed').lastChild.remove();
+  integrity=Math.min(100,integrity+.4);
+  $('sActive').textContent=Math.floor(Math.random()*5+3);
+  renderDash();
+}
+$('boost').onclick=()=>{integrity=100;renderDash()};
+setInterval(tick,1400);tick();
+
+// ---------- Password lab ----------
+const common=['password','123456','qwerty','letmein','admin','welcome','iloveyou','abc123','111111','dragon'];
+function fmtTime(s){
+  if(s<1)return 'instantly';
+  const u=[[31536000*1e9,'billion years'],[31536000*1e6,'million years'],[31536000*1e3,'thousand years'],[31536000,'years'],[86400,'days'],[3600,'hours'],[60,'minutes'],[1,'seconds']];
+  for(const[v,n]of u)if(s>=v)return Math.round(s/v)+' '+n;
+}
+function checkPw(p){
+  if(!p){$('pwLabel').textContent='Enter a password';$('pwTime').textContent='';meter($('pwBar'),0);$('pwChk').innerHTML='';return}
+  const lower=/[a-z]/.test(p),upper=/[A-Z]/.test(p),num=/\d/.test(p),sym=/[^A-Za-z0-9]/.test(p);
+  let pool=(lower?26:0)+(upper?26:0)+(num?10:0)+(sym?32:0);
+  let bits=p.length*Math.log2(pool||1);
+  const isCommon=common.some(c=>p.toLowerCase().includes(c));
+  const repeat=/(.)\1{2,}/.test(p), seq=/(012|123|234|345|456|567|678|789|abc|bcd|cde|qwe|wer|ert)/i.test(p);
+  if(isCommon)bits*=.4; if(repeat)bits*=.8; if(seq)bits*=.85;
+  const pct=Math.min(100,bits/80*100);
+  const secs=Math.pow(2,bits)/2/1e10; // assumes 10 billion guesses/second
+  const label=pct<30?'Weak':pct<55?'Fair':pct<80?'Strong':'Excellent';
+  $('pwLabel').textContent=label;
+  $('pwTime').textContent='· Estimated time to crack: '+fmtTime(secs);
+  meter($('pwBar'),pct,colorFor(pct));
+  addList($('pwChk'),[
+    [p.length>=12,'At least 12 characters'],[lower&&upper,'Upper and lower case letters'],[num,'Contains a number'],[sym,'Contains a symbol'],
+    [!isCommon,'Not based on a common password'],[!repeat&&!seq,'No repeated or sequential patterns']]);
+}
+$('pwIn').oninput=e=>checkPw(e.target.value);
+$('show').onchange=e=>$('pwIn').type=e.target.checked?'text':'password';
+function gen(){
+  const len=Math.min(64,Math.max(8,+$('gLen').value||16));
+  let set='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+($('gSym').checked?'!@#$%^&*-_=+?':'');
+  const a=new Uint32Array(len);crypto.getRandomValues(a);
+  $('gOut').value=[...a].map(n=>set[n%set.length]).join('');
+}
+$('gBtn').onclick=gen;
+$('gCopy').onclick=()=>{const v=$('gOut').value;if(!v)return;$('gOut').select();navigator.clipboard&&navigator.clipboard.writeText(v).catch(()=>{});$('gCopy').textContent='Copied!';setTimeout(()=>$('gCopy').textContent='Copy',1200)};
+
+// ---------- Link scanner ----------
+function scan(raw){
+  let s=raw.trim();if(!s)return;
+  if(!/^[a-z]+:\/\//i.test(s))s='http://'+s;
+  let u;try{u=new URL(s)}catch(e){$('urlLabel').textContent='That does not look like a valid link.';$('urlChk').innerHTML='';meter($('urlBar'),0);return}
+  const h=u.hostname.toLowerCase(),full=s.toLowerCase();
+  const checks=[
+    [u.protocol==='https:','Uses HTTPS encryption',20],
+    [!/^\d{1,3}(\.\d{1,3}){3}$/.test(h),'Uses a domain name, not a raw IP address',25],
+    [!full.includes('@'),'No "@" hiding the real destination',20],
+    [h.split('.').length<=3,'Not an unusually long chain of subdomains',10],
+    [!h.includes('xn--'),'No look-alike (punycode) characters',20],
+    [(h.match(/-/g)||[]).length<2,'Few hyphens in the domain name',10],
+    [!/\.(zip|xyz|top|click|work|gq|tk)$/.test(h),'Not on a commonly abused domain ending',10],
+    [!/(login|verify|secure|update|account|bank|password|wallet|gift)/.test(full),'No bait words like "verify" or "login"',15],
+    [!/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd)$/.test(h),'Not a link shortener hiding the destination',10],
+    [s.length<100,'URL length is reasonable',5]];
+  const total=checks.reduce((a,c)=>a+c[2],0);
+  const lost=checks.filter(c=>!c[0]).reduce((a,c)=>a+c[2],0);
+  const risk=Math.min(100,Math.round(lost/total*160));
+  const label=risk<20?'✅ Low risk':risk<50?'⚠️ Suspicious: be careful':'🚨 High risk: do not click';
+  $('urlLabel').textContent=label+' (risk score '+risk+'/100)';
+  meter($('urlBar'),risk,risk<20?'var(--accent)':risk<50?'var(--warn)':'var(--bad)');
+  addList($('urlChk'),checks.map(c=>[c[0],c[1]]));
+}
+$('scanBtn').onclick=()=>scan($('urlIn').value);
+$('urlIn').onkeydown=e=>{if(e.key==='Enter')scan(e.target.value)};
+
+// ---------- Quiz ----------
+const qs=[
+ ['An email from "your bank" says your account will be locked in 1 hour unless you click a link. What do you do?',['Click quickly to save my account','Open the bank’s app or site directly and check','Reply with my details'],1,'Urgency is a classic phishing tactic. Go to the official site yourself.'],
+ ['Which password is the strongest?',['Summer2024!','P@ssw0rd','correct-horse-lamp-orbit-47'],2,'Long passphrases beat short “clever” substitutions.'],
+ ['What does two-factor authentication add?',['A second proof of identity beyond the password','A faster login','A backup password'],0,'Even if your password leaks, attackers still need the second factor.'],
+ ['You find a USB stick in the car park. You should…',['Plug it in to find the owner','Hand it to IT or security without plugging it in','Format it and reuse it'],1,'Unknown USB drives can carry malware.'],
+ ['Which is the safest way to use public Wi-Fi?',['Do banking as normal','Use a trusted VPN and avoid sensitive logins','Turn off the screen lock'],1,'Public networks can be monitored, so encrypt traffic and limit sensitive activity.']];
+let qi=0,score=0,locked=false;
+function showQ(){
+  if(qi>=qs.length){
+    $('qProg').textContent='Finished';$('qText').textContent='Score: '+score+' / '+qs.length+(score===qs.length?' 🛡️ Shield master!':score>=3?' 👍 Good defence!':' Keep learning!');
+    $('qOpts').innerHTML='';$('qExp').textContent='';$('qNext').style.display='';$('qNext').textContent='Restart';return}
+  locked=false;const q=qs[qi];
+  $('qProg').textContent='Question '+(qi+1)+' of '+qs.length;$('qText').textContent=q[0];$('qExp').textContent='';$('qNext').style.display='none';
+  $('qOpts').innerHTML='';
+  q[1].forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
+    if(locked)return;locked=true;
+    if(i===q[2]){score++;b.classList.add('right')}else{b.classList.add('wrong');$('qOpts').children[q[2]].classList.add('right')}
+    $('qExp').textContent=q[3];$('qNext').style.display='';$('qNext').textContent=qi===qs.length-1?'See score':'Next'};
+    $('qOpts').appendChild(b)});
+}
+$('qNext').onclick=()=>{if(qi>=qs.length){qi=0;score=0}else qi++;showQ()};
+showQ();
+</script>
+</body>
+</html>
